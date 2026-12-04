@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "GhostPass CV",
+  "version": "0.1.0",
+  "description": "Summon your academic and work history into any form. Encrypted, local-only, no servers.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_title": "GhostPass CV",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/ghost16.png",
+      "48": "icons/ghost48.png",
+      "128": "icons/ghost128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/ghost16.png",
+    "48": "icons/ghost48.png",
+    "128": "icons/ghost128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

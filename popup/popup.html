@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GhostPass CV</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M12 56V28C12 15 21 6 32 6s20 9 20 22v28l-7-6-6 6-7-6-7 6-6-6z" fill="#efe9ff"/>
+      <circle cx="24" cy="28" r="4" fill="#1a1427"/>
+      <circle cx="40" cy="28" r="4" fill="#1a1427"/>
+      <ellipse cx="32" cy="39" rx="4" ry="5" fill="#1a1427"/>
+    </svg>
+    <div>
+      <h1>GhostPass CV</h1>
+      <p class="tag">Your history. Your device. No servers.</p>
+    </div>
+    <div class="top-actions" id="top-actions" hidden>
+      <button type="button" id="btn-lock" class="ghost-btn" title="Lock the vault">Lock</button>
+    </div>
+  </header>
+
+  <p id="status" role="status" aria-live="polite" data-kind="info"></p>
+
+  <!-- First run -->
+  <section id="view-setup" hidden>
+    <h2>Raise your vault</h2>
+    <p class="hint">Pick a passphrase. It encrypts your CV on this device. It cannot be recovered if you forget it.</p>
+    <form id="setup-form" autocomplete="off">
+      <label>Passphrase (8+ characters)<input type="password" id="setup-pass" minlength="8" required></label>
+      <label>Repeat passphrase<input type="password" id="setup-pass2" minlength="8" required></label>
+      <button type="submit" class="primary">Create vault</button>
+    </form>
+    <div class="row">
+      <button type="button" id="setup-import" class="link">Import an exported vault</button>
+    </div>
+  </section>
+
+  <!-- Locked -->
+  <section id="view-locked" hidden>
+    <h2>The vault is sealed</h2>
+    <form id="unlock-form" autocomplete="off">
+      <label>Passphrase<input type="password" id="unlock-pass" required></label>
+      <button type="submit" class="primary">Unlock</button>
+    </form>
+    <div class="row">
+      <button type="button" id="locked-import" class="link">Import an exported vault</button>
+      <button type="button" id="locked-wipe" class="link danger">Exorcise all data</button>
+    </div>
+  </section>
+
+  <!-- Unlocked -->
+  <main id="view-main" hidden>
+    <div class="summon">
+      <button type="button" id="btn-summon" class="primary big">Summon CV into this page</button>
+      <label class="check"><input type="checkbox" id="opt-overwrite"> Overwrite fields that already have text</label>
+      <button type="button" id="btn-banish" class="link">Banish (undo last fill)</button>
+    </div>
+
+    <div class="derived" id="derived" aria-live="polite"></div>
+
+    <details open><summary>Personal</summary><div id="sec-personal" class="grid"></div></details>
+    <details><summary>Summary and skills</summary><div id="sec-summary" class="grid"></div></details>
+    <details><summary>Education <span class="count" id="count-edu"></span></summary>
+      <div id="sec-edu"></div>
+      <button type="button" id="add-edu" class="ghost-btn">+ Add education</button>
+    </details>
+    <details><summary>Work experience <span class="count" id="count-exp"></span></summary>
+      <div id="sec-exp"></div>
+      <button type="button" id="add-exp" class="ghost-btn">+ Add job</button>
+    </details>
+    <details><summary>Vault</summary>
+      <div class="vault-actions">
+        <button type="button" id="btn-export" class="ghost-btn">Export encrypted file</button>
+        <button type="button" id="btn-import" class="ghost-btn">Import</button>
+        <button type="button" id="btn-popout" class="ghost-btn">Open in a tab</button>
+        <button type="button" id="btn-wipe" class="ghost-btn danger">Exorcise all data</button>
+      </div>
+      <p class="hint">Exports stay encrypted with your passphrase. Nothing leaves this device unless you move the file yourself.</p>
+    </details>
+  </main>
+
+  <input type="file" id="file-import" accept="application/json,.json" hidden>
+  <script src="../src/crypto.js"></script>
+  <script src="../src/profile.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

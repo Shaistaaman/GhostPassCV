@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ghost check on save",
+      "trigger": "PostFileSave",
+      "description": "Syntax check, no-network privacy scan and manifest permission check whenever extension code is saved.",
+      "matcher": "(src|popup|mcp|scripts)/.*\\.js$|manifest\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/check.js"
+      },
+      "enabled": true
+    }
+  ]
+}

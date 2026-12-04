@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tricky labels (fixture)</title>
+<style>body{font:15px system-ui;max-width:560px;margin:2rem auto;padding:0 1rem}input,textarea{display:block;width:100%;padding:.4rem;margin:.5rem 0}</style>
+</head><body>
+<h1>Tricky form: placeholders, aria-labels, camelCase names</h1>
+<form id="tricky">
+  <input placeholder="Your name" data-expect="fullName">
+  <input aria-label="Given name" data-expect="firstName">
+  <input name="familyName" data-expect="lastName">
+  <input name="userEmail" data-expect="email">
+  <input autocomplete="tel" data-expect="phone">
+  <input placeholder="Company name" data-expect="currentCompany">
+  <input placeholder="School name" data-expect="institution">
+  <input name="experienceInYears" data-expect="totalExperienceYears">
+  <input placeholder="Reference name">
+  <input name="username">
+  <input placeholder="Company website" data-expect="website">
+  <input placeholder="Search jobs">
+</form>
+</body></html>

@@ -1,0 +1,48 @@
+@keyframes ghostpass-possess {
+  0% { box-shadow: 0 0 0 0 rgba(157, 123, 255, 0); background-color: rgba(157, 123, 255, 0.35); transform: translateY(-2px); }
+  60% { box-shadow: 0 0 14px 3px rgba(157, 123, 255, 0.6); }
+  100% { box-shadow: 0 0 8px 1px rgba(157, 123, 255, 0.45); background-color: rgba(157, 123, 255, 0.08); transform: none; }
+}
+
+.ghostpass-filled {
+  outline: 2px solid #9d7bff !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 8px 1px rgba(157, 123, 255, 0.45);
+  background-color: rgba(157, 123, 255, 0.08) !important;
+  animation: ghostpass-possess 0.7s ease-out both;
+  animation-delay: var(--ghostpass-delay, 0ms);
+}
+
+.ghostpass-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 360px;
+  padding: 10px 12px;
+  border: 1px solid #9d7bff;
+  border-radius: 10px;
+  background: #1a1427;
+  color: #efe9ff;
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(157, 123, 255, 0.35);
+}
+
+.ghostpass-badge button {
+  border: 1px solid #9d7bff;
+  border-radius: 6px;
+  background: transparent;
+  color: #efe9ff;
+  font: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.ghostpass-badge button:hover { background: rgba(157, 123, 255, 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ghostpass-filled { animation: none; }
+}

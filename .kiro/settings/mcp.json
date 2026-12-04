@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ghostpass-fixtures": {
+      "command": "node",
+      "args": ["mcp/server.js"],
+      "disabled": false,
+      "autoApprove": ["list_fixtures", "analyze_fixture", "classify_label"]
+    }
+  }
+}

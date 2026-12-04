@@ -1,0 +1,13 @@
+{
+  "name": "ghostpass-cv",
+  "version": "0.1.0",
+  "description": "Summon your academic and work history into any form. Encrypted, local-only, no servers.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check.js",
+    "icons": "python3 tools/make-icons.py",
+    "mcp": "node mcp/server.js",
+    "serve": "python3 -m http.server 8080 --directory test-forms"
+  }
+}

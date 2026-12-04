@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>University admission (fixture)</title>
+<style>body{font:15px system-ui;max-width:560px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.7rem 0}input,textarea,select{display:block;width:100%;padding:.4rem;margin-top:.2rem}</style>
+</head><body>
+<h1>Admission 2027</h1>
+<form id="uni">
+  <label for="name">Full Name of Applicant</label><input id="name" name="applicant_name" data-expect="fullName">
+  <label for="dob">Date of Birth</label><input id="dob" type="date" name="dob" data-expect="dob">
+  <label for="mail">E-mail</label><input id="mail" name="mail" data-expect="email">
+  <label for="mob">Contact Number</label><input id="mob" name="contact" data-expect="phone">
+  <label for="addr">Street Address</label><input id="addr" name="street" data-expect="address">
+  <label for="city">City</label><input id="city" name="city" data-expect="city">
+  <label for="state">State / Province</label><input id="state" name="state" data-expect="state">
+  <label for="zip">ZIP / Postal Code</label><input id="zip" name="zip" data-expect="postalCode">
+  <label for="country">Country</label>
+  <select id="country" name="country" data-expect="country"><option value="">Select</option><option>India</option><option>Pakistan</option><option>United States</option></select>
+  <label for="school">Previous School / University</label><input id="school" name="prev_school" data-expect="institution">
+  <label for="deg">Highest Qualification</label><input id="deg" name="qualification" data-expect="degree">
+  <label for="major">Major / Field of Study</label><input id="major" name="major" data-expect="fieldOfStudy">
+  <label for="gy">Year of Graduation</label><input id="gy" name="grad_year" data-expect="graduationYear">
+  <label for="cgpa">CGPA</label><input id="cgpa" name="cgpa" data-expect="gpa">
+  <label for="sop">Personal Statement</label><textarea id="sop" name="sop" data-expect="summary"></textarea>
+  <button type="submit">Apply</button>
+</form>
+</body></html>

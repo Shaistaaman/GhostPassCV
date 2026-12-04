@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Job application (fixture)</title>
+<style>body{font:15px system-ui;max-width:560px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.7rem 0}input,textarea,select{display:block;width:100%;padding:.4rem;margin-top:.2rem}</style>
+</head><body>
+<h1>Apply: Senior Engineer</h1>
+<form id="job">
+  <label for="fn">First Name *</label><input id="fn" name="first_name" data-expect="firstName">
+  <label for="ln">Last Name *</label><input id="ln" name="last_name" data-expect="lastName">
+  <label for="em">Email Address</label><input id="em" type="email" name="email" data-expect="email">
+  <label for="ph">Mobile Phone</label><input id="ph" type="tel" name="phone" data-expect="phone">
+  <label for="li">LinkedIn Profile URL</label><input id="li" name="linkedin" data-expect="linkedin">
+  <label for="gh">GitHub</label><input id="gh" name="github" data-expect="github">
+  <label for="co">Current Company</label><input id="co" name="company" data-expect="currentCompany">
+  <label for="jt">Current Job Title</label><input id="jt" name="title" data-expect="currentTitle">
+  <label for="yoe">Total years of experience</label><input id="yoe" type="number" name="yoe" data-expect="totalExperienceYears">
+  <label for="sk">Key skills</label><textarea id="sk" name="skills" data-expect="skills"></textarea>
+  <label for="applied">Position applying for</label><input id="applied" name="applied_position">
+  <label for="cover">Cover letter</label><textarea id="cover" name="cover" data-expect="summary"></textarea>
+  <label for="pw">Create password</label><input id="pw" type="password" name="password">
+  <button type="submit">Submit application</button>
+</form>
+</body></html>
